@@ -1,2 +1,3 @@
-# ArgonOS
-A web-based OS simulator that runs Debian 12 Bookworm behind the scenes
+<div align="center">
+  <img src="logo.png" alt="ArgonOS Logo" width="160" />
+</div>
