@@ -1,0 +1,490 @@
+/* =========================================================
+   ARGONOS WINDOW CHROME, TRAFFIC LIGHTS & TILING
+   ========================================================= */
+.argon-window {
+  position: absolute;
+  border-radius: 18px;
+  background: rgba(18, 24, 34, 0.66);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: auto;
+  min-width: 340px;
+  min-height: 240px;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.argon-window.focused {
+  border-color: rgba(56, 189, 248, 0.36);
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(56, 189, 248, 0.18);
+}
+
+.argon-window.minimized {
+  display: none !important;
+}
+
+/* Titlebar & Traffic Lights */
+.win-titlebar {
+  height: 40px;
+  padding: 0 14px;
+  background: rgba(10, 14, 22, 0.42);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: grab;
+  flex-shrink: 0;
+}
+.win-titlebar:active {
+  cursor: grabbing;
+}
+
+.traffic-lights {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tl-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: filter 0.14s ease, transform 0.14s ease;
+}
+.tl-btn:hover {
+  filter: brightness(1.15);
+  transform: scale(1.1);
+}
+.tl-close {
+  background: #ff5f57;
+}
+.tl-min {
+  background: #febc2e;
+}
+.tl-max {
+  background: #28c840;
+}
+
+.win-title-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  pointer-events: none;
+}
+.win-title-center img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.win-tile-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.win-tile-btn {
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-size: 10px;
+  cursor: pointer;
+}
+.win-tile-btn:hover {
+  background: rgba(56, 189, 248, 0.22);
+  color: #fff;
+}
+
+.win-body {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Resize Handle */
+.win-resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  z-index: 10;
+}
+
+/* =========================================================
+   APP-SPECIFIC LAYOUTS (FRAMES 5–13)
+   ========================================================= */
+
+/* Frame 5: First-Boot Setup Wizard */
+.setup-container {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.setup-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.setup-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.setup-hero-left img {
+  width: 42px;
+  height: 42px;
+}
+.saved-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.18);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+  font-size: 11px;
+  font-weight: 600;
+}
+.setup-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.form-field label {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.glass-input,
+.glass-select {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 14, 22, 0.55);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  outline: none;
+  user-select: text;
+}
+.glass-input:focus,
+.glass-select:focus {
+  border-color: var(--accent);
+}
+.mode-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.mode-card {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+.mode-card.selected {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: var(--accent);
+}
+.support-badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.support-badge.ok {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+.support-badge.warn {
+  background: rgba(250, 204, 21, 0.2);
+  color: #facc15;
+}
+
+/* Frame 6: Terminal */
+.terminal-wrap {
+  flex: 1;
+  background: rgba(9, 13, 20, 0.85);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.terminal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.xterm-host {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Frame 7: Glacial Explora */
+.explora-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  height: 100%;
+}
+.explora-sidebar {
+  background: rgba(10, 14, 22, 0.38);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.explora-nav-btn {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.explora-nav-btn:hover,
+.explora-nav-btn.active {
+  background: rgba(56, 189, 248, 0.18);
+  color: var(--text-primary);
+}
+.explora-main {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.explora-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.explora-breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  flex: 1;
+}
+.explora-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+}
+.file-card {
+  padding: 12px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  text-align: center;
+}
+.file-card:hover {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+.file-card span {
+  font-size: 11.5px;
+  word-break: break-all;
+}
+
+/* Frame 8: Browser */
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(10, 14, 22, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.browser-url-input {
+  flex: 1;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.38);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  outline: none;
+  user-select: text;
+}
+.browser-viewport {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow: auto;
+}
+
+/* Frame 10: Code Editor */
+.editor-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.editor-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(14, 165, 233, 0.12);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+}
+.editor-textarea {
+  flex: 1;
+  width: 100%;
+  padding: 14px;
+  background: rgba(8, 12, 19, 0.86);
+  color: #e2e8f0;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  user-select: text;
+}
+
+/* Frame 11: System Monitor */
+.monitor-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.monitor-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.stat-box {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.stat-box canvas {
+  width: 100%;
+  height: 54px;
+  margin-top: 6px;
+}
+.proc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.proc-table th,
+.proc-table td {
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.proc-table th {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Frame 12: Settings */
+.settings-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 175px 1fr;
+  height: 100%;
+}
+.settings-sidebar {
+  padding: 12px 8px;
+  background: rgba(10, 14, 22, 0.38);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.settings-content {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Frame 13: About ArgonOS (winver style) */
+.about-dialog {
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.about-dialog img {
+  width: 56px;
+  height: 56px;
+}
+.about-specs {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  text-align: left;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.about-spec-row {
+  display: flex;
+  justify-content: space-between;
+}
+.about-spec-row span:first-child {
+  color: var(--text-secondary);
+}
